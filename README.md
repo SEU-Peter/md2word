@@ -6,7 +6,7 @@
 
 ## 本地使用
 
-下载或克隆本仓库。在 macOS 中双击 `启动公文排版.command`；首次运行会在本目录创建 Python 虚拟环境并安装 `python-docx`，然后打开 `http://127.0.0.1:8766`。其他系统可运行 `python3 -m venv .venv`、`.venv/bin/pip install -r requirements.txt`、`.venv/bin/python app.py`。
+下载或克隆本仓库。在 macOS 中双击 `启动公文排版.command`；首次运行会在本目录创建 Python 虚拟环境并安装 `python-docx`，然后打开 `http://127.0.0.1:8767`。其他系统可运行 `python3 -m venv .venv`、`.venv/bin/pip install -r requirements.txt`、`.venv/bin/python app.py`。可用 `MD2WORD_PORT` 环境变量指定其他端口。
 
 网页版本由浏览器直接生成 `.docx`，无需 Python。开发与预览网页版本：运行 `npm ci`、`npm run build`，再用静态文件服务打开 `dist/`。GitHub Actions 会在推送到 `main` 后自动运行测试、构建并部署 GitHub Pages。
 

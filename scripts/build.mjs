@@ -1,4 +1,4 @@
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, cp } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -7,6 +7,7 @@ import { build } from 'esbuild';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 await mkdir(dist, { recursive: true });
+await cp(path.join(root, 'assets/design'), path.join(dist, 'assets/design'), { recursive: true });
 await build({
   entryPoints: [path.join(root, 'web/main.mjs')],
   outfile: path.join(dist, 'app.js'),

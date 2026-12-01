@@ -5,11 +5,13 @@
 from __future__ import annotations
 
 import html
+import mimetypes
+import os
 import re
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, quote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from gongwen import document_from_markdown
 
@@ -36,7 +38,26 @@ class Handler(BaseHTTPRequestHandler):
         print("[gongwen-md] " + fmt % args)
 
     def do_GET(self) -> None:
-        if urlparse(self.path).path != "/":
+        request_path = urlparse(self.path).path
+        if request_path.startswith("/assets/design/"):
+            asset_root = (ROOT / "assets/design").resolve()
+            asset = (ROOT / unquote(request_path).lstrip("/")).resolve()
+            try:
+                asset.relative_to(asset_root)
+            except ValueError:
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            if not asset.is_file():
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            body = asset.read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", mimetypes.guess_type(str(asset))[0] or "application/octet-stream")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if request_path != "/":
             self.send_error(HTTPStatus.NOT_FOUND)
             return
         body = page()
@@ -78,6 +99,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", 8766), Handler)
-    print("已启动：http://127.0.0.1:8766")
+    port = int(os.environ.get("MD2WORD_PORT", "8767"))
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    print(f"已启动：http://127.0.0.1:{port}")
     server.serve_forever()

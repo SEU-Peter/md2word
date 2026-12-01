@@ -6,14 +6,15 @@ if [[ ! -d .venv ]]; then
 fi
 .venv/bin/python -m pip install -q -r requirements.txt
 
-URL="http://127.0.0.1:8766"
-if lsof -nP -iTCP:8766 -sTCP:LISTEN >/dev/null 2>&1; then
+PORT="${MD2WORD_PORT:-8767}"
+URL="http://127.0.0.1:$PORT"
+if curl --noproxy '*' -fsS "$URL/" | grep -q '<title>md2word'; then
   open "$URL"
   echo "公文排版已经在运行：$URL"
   exit 0
 fi
 
-.venv/bin/python -u app.py &
+MD2WORD_PORT="$PORT" .venv/bin/python -u app.py &
 APP_PID=$!
 trap 'kill "$APP_PID" 2>/dev/null || true' EXIT INT TERM
 
