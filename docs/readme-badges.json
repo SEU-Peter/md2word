@@ -1,0 +1,43 @@
+{
+  "project": "md2Word",
+  "private": false,
+  "badges": [
+    {
+      "id": "online",
+      "href": "https://seu-peter.github.io/md2word/",
+      "alt": "在线使用",
+      "message": "在线使用",
+      "color": "#3e5673"
+    },
+    {
+      "id": "start",
+      "href": "#本地使用",
+      "alt": "本地部署",
+      "message": "本地部署",
+      "color": "#647f60"
+    },
+    {
+      "id": "guide",
+      "href": "#markdown-约定",
+      "alt": "使用指南",
+      "message": "使用指南",
+      "color": "#647f60"
+    },
+    {
+      "id": "version",
+      "href": "https://github.com/SEU-Peter/md2word/tree/main",
+      "alt": "当前分发方式：源码版",
+      "label": "分发",
+      "message": "源码版",
+      "color": "#3e5673"
+    },
+    {
+      "id": "updated",
+      "href": "https://github.com/SEU-Peter/md2word/commits/main/",
+      "alt": "最近更新",
+      "label": "更新",
+      "message": "查看提交",
+      "color": "#6c8565"
+    }
+  ]
+}

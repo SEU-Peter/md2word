@@ -2,6 +2,16 @@
 
 将 Markdown 转换为符合参考公文范本版式的可编辑 Word 文档。可使用 [网页版本](https://seu-peter.github.io/md2word/)，也可在本地部署。
 
+<!-- readme-badges:start -->
+<p align="center">
+  <a href="https://seu-peter.github.io/md2word/"><img src="docs/assets/badges/online.svg" alt="在线使用"></a>
+  <a href="#本地使用"><img src="docs/assets/badges/start.svg" alt="本地部署"></a>
+  <a href="#markdown-约定"><img src="docs/assets/badges/guide.svg" alt="使用指南"></a>
+  <a href="https://github.com/SEU-Peter/md2word/tree/main"><img src="docs/assets/badges/version.svg" alt="当前分发方式：源码版"></a>
+  <a href="https://github.com/SEU-Peter/md2word/commits/main/"><img src="docs/assets/badges/updated.svg" alt="最近更新"></a>
+</p>
+<!-- readme-badges:end -->
+
 > 请勿在网页上上传或处理涉密文件。涉密文件请下载本仓库并在本地部署后处理。
 
 ## 本地使用
@@ -28,3 +38,7 @@
 ## 说明
 
 仓库只含匿名示例，不含案件材料。生成的 `.docx` 可在 Word/WPS 中继续编辑。要得到方正字体的最终外观，请确保打开文档的电脑已安装方正小标宋 GBK、方正黑体 GBK、方正楷体 GBK 和方正仿宋 GBK。
+
+## 维护与发布
+
+[发布规范](docs/releasing.md) · [All in WAN 工具集](https://github.com/SEU-Peter/All-in-WAN)
