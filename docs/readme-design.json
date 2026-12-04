@@ -1,0 +1,70 @@
+{
+  "project": "md2Word",
+  "wordmark": "md2Word",
+  "font": "assets/design/pacifico.ttf",
+  "kind": "document",
+  "subtitle": "从 Markdown，到公文。",
+  "context": "结构识别 · 公文排版 · Word 导出",
+  "signature": "专注写内容，把排版交给工具。",
+  "descriptor": "Markdown 转 Word · 可编辑 DOCX · 在线与本地",
+  "guide_context": "写入 Markdown · 按约定排版 · 导出 Word",
+  "guide_footer": "导出后可编辑，最终字体取决于打开环境",
+  "operations": [
+    {
+      "title": "识别结构",
+      "subtitle": "用标记组织内容",
+      "icon": "file",
+      "input": "Markdown 内容",
+      "action": "识别标题与专用字段",
+      "short": [
+        "识别标题",
+        "与专用字段"
+      ],
+      "output": "文档结构",
+      "in_art": "code",
+      "out_art": "list",
+      "note": "支持标题、副标题、落款和日期"
+    },
+    {
+      "title": "应用排版",
+      "subtitle": "沿用参考版式",
+      "icon": "pen",
+      "input": "文档结构",
+      "action": "设置字号、行距与页面",
+      "short": [
+        "应用字号",
+        "与页面版式"
+      ],
+      "output": "排版后的文档",
+      "in_art": "list",
+      "out_art": "document",
+      "note": "A4 页面，标题与正文分级排版"
+    },
+    {
+      "title": "导出 Word",
+      "subtitle": "继续编辑和使用",
+      "icon": "download",
+      "input": "已排版内容",
+      "action": "生成可编辑 DOCX",
+      "short": [
+        "生成 Word",
+        "继续编辑"
+      ],
+      "output": "可编辑 DOCX",
+      "in_art": "document",
+      "out_art": "document",
+      "note": "打开环境需安装相应方正字体"
+    }
+  ],
+  "palette": {
+    "accent": "#3e5673",
+    "soft": "#bacbdc",
+    "bg": "#f5f7fa",
+    "ink": "#2d3d50",
+    "muted": "#67778b",
+    "line": "#d1dce7",
+    "dark_bg": "#202833",
+    "dark_paper": "#2a3545",
+    "dark_line": "#485d76"
+  }
+}

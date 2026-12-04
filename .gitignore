@@ -6,3 +6,6 @@ __pycache__/
 dist/
 *.docx
 *.doc
+
+# Optional README font tooling
+.readme-venv/

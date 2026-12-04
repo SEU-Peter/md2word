@@ -11,14 +11,14 @@
     },
     {
       "id": "start",
-      "href": "#本地使用",
-      "alt": "本地部署",
-      "message": "本地部署",
+      "href": "#开始使用",
+      "alt": "开始使用",
+      "message": "开始使用",
       "color": "#647f60"
     },
     {
       "id": "guide",
-      "href": "#markdown-约定",
+      "href": "docs/usage.md",
       "alt": "使用指南",
       "message": "使用指南",
       "color": "#647f60"
